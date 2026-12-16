@@ -277,8 +277,8 @@ struct CallableFixture {
 CallableFixture makeCallableFixture(ocl::coloragent::SourceProfile sourceProfile) {
   std::vector<std::uint8_t> sourceProfileMaterial;
   if (sourceProfile.iccProfile.empty() &&
-      sourceProfile.token == ocl::coloragent::kAdobeRgbProfile) {
-    sourceProfileMaterial = ocl::coloragent::adobeRgbProfileIcc();
+      sourceProfile.token == ocl::coloragent::kSrgbProfile) {
+    sourceProfileMaterial = ocl::coloragent::srgbProfileIcc();
     sourceProfile.iccProfile = sourceProfileMaterial;
     sourceProfile.token.clear();
   }
@@ -850,7 +850,7 @@ void assertPublicCMetalMatchesScalar(const PublicCCallableFixture& fixture) {
 
 void matrixTrcCallableExecutesInCallerOwnedMetalKernel() {
   ocl::coloragent::SourceProfile sourceProfile;
-  sourceProfile.token = std::string(ocl::coloragent::kAdobeRgbProfile);
+  sourceProfile.token = std::string(ocl::coloragent::kSrgbProfile);
   CallableFixture fixture = makeCallableFixture(std::move(sourceProfile));
   expect(fixture.fragment.resources.empty(), "matrix/TRC callable should not need symbolic resources");
   assertMetalMatchesScalar(fixture);
