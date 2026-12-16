@@ -842,7 +842,7 @@ void assertPublicCMetalMatchesScalar(const PublicCCallableFixture& fixture) {
 
 void matrixTrcCallableExecutesInCallerOwnedMetalKernel() {
   ocl::coloragent::SourceProfile sourceProfile;
-  sourceProfile.token = std::string(ocl::coloragent::kAdobeRgbProfile);
+  sourceProfile.iccProfile = ocl::coloragent::adobeRgbProfileIcc();
   CallableFixture fixture = makeCallableFixture(std::move(sourceProfile));
   expect(fixture.fragment.resources.empty(), "matrix/TRC callable should not need symbolic resources");
   assertMetalMatchesScalar(fixture);
