@@ -1,0 +1,1045 @@
+{
+  "schema": "coloragent-transform-program-reference@0",
+  "generated_on": "2026-08-27",
+  "execution_policy": {
+    "executor": "scalar-cpu",
+    "parallelism": "caller-owned",
+    "precision": "strict",
+    "conformance": "reference",
+    "durable_rendering_eligible": true
+  },
+  "fixtures": [
+    {
+      "name": "srgb-icc-to-rec2020-linear-rgb-f64",
+      "source_profile_identity": "icc-3sJzRao8ySW6TFeth",
+      "transform_program_identity": "tpg-22q13FpLUAjoMBNA4",
+      "source_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 2,
+        "height": 1,
+        "pixel_stride": 3,
+        "row_stride": 6,
+        "format": {
+          "bit_depth": 8,
+          "sample_storage": "u8",
+          "channel_layout": "rgb",
+          "planar": false
+        },
+        "bytes": [255, 0, 0, 0, 255, 0]
+      },
+      "destination_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 2,
+        "height": 1,
+        "pixel_stride": 24,
+        "row_stride": 48,
+        "format": {
+          "bit_depth": 64,
+          "sample_storage": "f64",
+          "channel_layout": "rgb",
+          "planar": false
+        }
+      },
+      "structured_program": {
+        "kind": "matrix-shaper-rgb",
+        "destination": {
+          "profile": "rec2020@linear",
+          "transfer_encoding": "linear",
+          "channel_layout": "rgb",
+          "sample_storage": "f64"
+        },
+        "operation_count": 4,
+        "operations": [
+          {
+            "index": 0,
+            "kind": "input-transfer-curves",
+            "label": "rgb-rTRC-gTRC-bTRC",
+            "channel_layout": "rgb",
+            "curves": [{"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}]
+          },
+          {
+            "index": 1,
+            "kind": "source-to-pcs-d50-matrix",
+            "label": "source-rgb-to-pcs-d50-xyz",
+            "channel_layout": "rgb",
+            "matrix": [0.436080932617, 0.385070800781, 0.143081665039, 0.222503662109, 0.716873168945, 0.0606231689453, 0.0139312744141, 0.0971069335938, 0.714172363281]
+          },
+          {
+            "index": 2,
+            "kind": "pcs-d50-to-destination-matrix",
+            "label": "pcs-d50-xyz-to-destination-rgb",
+            "channel_layout": "rgb",
+            "matrix": [1.6473157155, -0.393545076, -0.235979935407, -0.682606310238, 1.64758619268, 0.0128112956263, 0.0296414280203, -0.0629060655297, 1.25313071406]
+          },
+          {
+            "index": 3,
+            "kind": "output-encoding",
+            "label": "destination-output-encoding",
+            "channel_layout": "rgb",
+            "transfer_encoding": "linear",
+            "transfer_function": "linear"
+          }
+        ]
+      },
+      "reference_report": {
+        "executor": "scalar-cpu",
+        "parallelism": "caller-owned",
+        "precision": "strict",
+        "conformance": "reference",
+        "transform_program_identity": "tpg-22q13FpLUAjoMBNA4",
+        "durable_rendering_eligible": true
+      },
+      "serialized_program": "coloragent-transform-program@0\ncoloragent-transform@1\nsource_profile=icc-3sJzRao8ySW6TFeth\ndestination_profile=rec2020@linear\ndestination_encoding=linear\ndestination_channels=rgb\ndestination_storage=f64\nrendering_intent=relative-colorimetric\nblack_point_compensation=false\nprogram_kind=matrix-shaper-rgb\nop0=input-transfer-curves:rgb:rTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;gTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;bTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000\nop1=source-to-pcs-d50-matrix:0.436080932617,0.385070800781,0.143081665039,0.222503662109,0.716873168945,0.060623168945,0.013931274414,0.097106933594,0.714172363281\nop2=pcs-d50-to-destination-matrix:1.647315715500,-0.393545076000,-0.235979935407,-0.682606310238,1.647586192678,0.012811295626,0.029641428020,-0.062906065530,1.253130714055\nop3=output-encoding:transfer=linear;function=linear;channels=rgb;storage=f64\n",
+      "reference_output": {
+        "status": "ok",
+        "values": [0.627510251679, 0.0691008428075, 0.0163869394801, 0.329295988035, 0.919502642187, 0.088006058916]
+      }
+    },
+    {
+      "name": "srgb-icc-to-srgb-encoded-rgb-u8",
+      "source_profile_identity": "icc-3sJzRao8ySW6TFeth",
+      "transform_program_identity": "tpg-4UEXNyqegPmY9i8Uc",
+      "source_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 2,
+        "height": 1,
+        "pixel_stride": 3,
+        "row_stride": 6,
+        "format": {
+          "bit_depth": 8,
+          "sample_storage": "u8",
+          "channel_layout": "rgb",
+          "planar": false
+        },
+        "bytes": [255, 0, 0, 0, 255, 0]
+      },
+      "destination_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 2,
+        "height": 1,
+        "pixel_stride": 3,
+        "row_stride": 6,
+        "format": {
+          "bit_depth": 8,
+          "sample_storage": "u8",
+          "channel_layout": "rgb",
+          "planar": false
+        }
+      },
+      "structured_program": {
+        "kind": "matrix-shaper-rgb",
+        "destination": {
+          "profile": "srgb",
+          "transfer_encoding": "profile-encoded",
+          "channel_layout": "rgb",
+          "sample_storage": "u8"
+        },
+        "operation_count": 4,
+        "operations": [
+          {
+            "index": 0,
+            "kind": "input-transfer-curves",
+            "label": "rgb-rTRC-gTRC-bTRC",
+            "channel_layout": "rgb",
+            "curves": [{"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}]
+          },
+          {
+            "index": 1,
+            "kind": "source-to-pcs-d50-matrix",
+            "label": "source-rgb-to-pcs-d50-xyz",
+            "channel_layout": "rgb",
+            "matrix": [0.436080932617, 0.385070800781, 0.143081665039, 0.222503662109, 0.716873168945, 0.0606231689453, 0.0139312744141, 0.0971069335938, 0.714172363281]
+          },
+          {
+            "index": 2,
+            "kind": "pcs-d50-to-destination-matrix",
+            "label": "pcs-d50-xyz-to-destination-rgb",
+            "channel_layout": "rgb",
+            "matrix": [3.13381542569, -1.61688354509, -0.490597148151, -0.978760849263, 1.91616235493, 0.0334357629137, 0.0719524092183, -0.229002703831, 1.40524591918]
+          },
+          {
+            "index": 3,
+            "kind": "output-encoding",
+            "label": "destination-output-encoding",
+            "channel_layout": "rgb",
+            "transfer_encoding": "profile-encoded",
+            "transfer_function": "srgb-iec61966-2-1"
+          }
+        ]
+      },
+      "reference_report": {
+        "executor": "scalar-cpu",
+        "parallelism": "caller-owned",
+        "precision": "strict",
+        "conformance": "reference",
+        "transform_program_identity": "tpg-4UEXNyqegPmY9i8Uc",
+        "durable_rendering_eligible": true
+      },
+      "serialized_program": "coloragent-transform-program@0\ncoloragent-transform@1\nsource_profile=icc-3sJzRao8ySW6TFeth\ndestination_profile=srgb\ndestination_encoding=profile-encoded\ndestination_channels=rgb\ndestination_storage=u8\nrendering_intent=relative-colorimetric\nblack_point_compensation=false\nprogram_kind=matrix-shaper-rgb\nop0=input-transfer-curves:rgb:rTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;gTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;bTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000\nop1=source-to-pcs-d50-matrix:0.436080932617,0.385070800781,0.143081665039,0.222503662109,0.716873168945,0.060623168945,0.013931274414,0.097106933594,0.714172363281\nop2=pcs-d50-to-destination-matrix:3.133815425689,-1.616883545089,-0.490597148151,-0.978760849263,1.916162354927,0.033435762914,0.071952409218,-0.229002703831,1.405245919175\nop3=output-encoding:transfer=profile-encoded;function=srgb-iec61966-2-1;channels=rgb;storage=u8\n",
+      "reference_output": {
+        "status": "ok",
+        "bytes": [255, 0, 0, 0, 255, 0]
+      }
+    },
+    {
+      "name": "srgb-icc-to-rec2020-linear-rgb-f64-ramp",
+      "source_profile_identity": "icc-3sJzRao8ySW6TFeth",
+      "transform_program_identity": "tpg-22q13FpLUAjoMBNA4",
+      "source_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 7,
+        "height": 1,
+        "pixel_stride": 3,
+        "row_stride": 21,
+        "format": {
+          "bit_depth": 8,
+          "sample_storage": "u8",
+          "channel_layout": "rgb",
+          "planar": false
+        },
+        "bytes": [0, 0, 0, 64, 64, 64, 128, 128, 128, 255, 255, 255, 255, 0, 0, 0, 255, 0, 0, 0, 255]
+      },
+      "destination_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 7,
+        "height": 1,
+        "pixel_stride": 24,
+        "row_stride": 168,
+        "format": {
+          "bit_depth": 64,
+          "sample_storage": "f64",
+          "channel_layout": "rgb",
+          "planar": false
+        }
+      },
+      "structured_program": {
+        "kind": "matrix-shaper-rgb",
+        "destination": {
+          "profile": "rec2020@linear",
+          "transfer_encoding": "linear",
+          "channel_layout": "rgb",
+          "sample_storage": "f64"
+        },
+        "operation_count": 4,
+        "operations": [
+          {
+            "index": 0,
+            "kind": "input-transfer-curves",
+            "label": "rgb-rTRC-gTRC-bTRC",
+            "channel_layout": "rgb",
+            "curves": [{"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}]
+          },
+          {
+            "index": 1,
+            "kind": "source-to-pcs-d50-matrix",
+            "label": "source-rgb-to-pcs-d50-xyz",
+            "channel_layout": "rgb",
+            "matrix": [0.436080932617, 0.385070800781, 0.143081665039, 0.222503662109, 0.716873168945, 0.0606231689453, 0.0139312744141, 0.0971069335938, 0.714172363281]
+          },
+          {
+            "index": 2,
+            "kind": "pcs-d50-to-destination-matrix",
+            "label": "pcs-d50-xyz-to-destination-rgb",
+            "channel_layout": "rgb",
+            "matrix": [1.6473157155, -0.393545076, -0.235979935407, -0.682606310238, 1.64758619268, 0.0128112956263, 0.0296414280203, -0.0629060655297, 1.25313071406]
+          },
+          {
+            "index": 3,
+            "kind": "output-encoding",
+            "label": "destination-output-encoding",
+            "channel_layout": "rgb",
+            "transfer_encoding": "linear",
+            "transfer_function": "linear"
+          }
+        ]
+      },
+      "reference_report": {
+        "executor": "scalar-cpu",
+        "parallelism": "caller-owned",
+        "precision": "strict",
+        "conformance": "reference",
+        "transform_program_identity": "tpg-22q13FpLUAjoMBNA4",
+        "durable_rendering_eligible": true
+      },
+      "serialized_program": "coloragent-transform-program@0\ncoloragent-transform@1\nsource_profile=icc-3sJzRao8ySW6TFeth\ndestination_profile=rec2020@linear\ndestination_encoding=linear\ndestination_channels=rgb\ndestination_storage=f64\nrendering_intent=relative-colorimetric\nblack_point_compensation=false\nprogram_kind=matrix-shaper-rgb\nop0=input-transfer-curves:rgb:rTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;gTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;bTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000\nop1=source-to-pcs-d50-matrix:0.436080932617,0.385070800781,0.143081665039,0.222503662109,0.716873168945,0.060623168945,0.013931274414,0.097106933594,0.714172363281\nop2=pcs-d50-to-destination-matrix:1.647315715500,-0.393545076000,-0.235979935407,-0.682606310238,1.647586192678,0.012811295626,0.029641428020,-0.062906065530,1.253130714055\nop3=output-encoding:transfer=linear;function=linear;channels=rgb;storage=f64\n",
+      "reference_output": {
+        "status": "ok",
+        "values": [0, 0, 0, 0.0512780187077, 0.0512702145856, 0.0512602419295, 0.215890163328, 0.215857306497, 0.215815319727, 1.00011861735, 0.999966406945, 0.99977190179, 0.627510251679, 0.0691008428075, 0.0163869394801, 0.329295988035, 0.919502642187, 0.088006058916, 0.0433123776319, 0.0113629219497, 0.895378903394]
+      }
+    },
+    {
+      "name": "srgb-icc-to-rec2020-linear-rgb-f64-near-black",
+      "source_profile_identity": "icc-3sJzRao8ySW6TFeth",
+      "transform_program_identity": "tpg-22q13FpLUAjoMBNA4",
+      "source_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 12,
+        "height": 1,
+        "pixel_stride": 3,
+        "row_stride": 36,
+        "format": {
+          "bit_depth": 8,
+          "sample_storage": "u8",
+          "channel_layout": "rgb",
+          "planar": false
+        },
+        "bytes": [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 10, 10, 10, 11, 11, 11, 12, 12, 12, 16, 16, 16, 32, 32, 32, 255, 255, 255]
+      },
+      "destination_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 12,
+        "height": 1,
+        "pixel_stride": 24,
+        "row_stride": 288,
+        "format": {
+          "bit_depth": 64,
+          "sample_storage": "f64",
+          "channel_layout": "rgb",
+          "planar": false
+        }
+      },
+      "structured_program": {
+        "kind": "matrix-shaper-rgb",
+        "destination": {
+          "profile": "rec2020@linear",
+          "transfer_encoding": "linear",
+          "channel_layout": "rgb",
+          "sample_storage": "f64"
+        },
+        "operation_count": 4,
+        "operations": [
+          {
+            "index": 0,
+            "kind": "input-transfer-curves",
+            "label": "rgb-rTRC-gTRC-bTRC",
+            "channel_layout": "rgb",
+            "curves": [{"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}]
+          },
+          {
+            "index": 1,
+            "kind": "source-to-pcs-d50-matrix",
+            "label": "source-rgb-to-pcs-d50-xyz",
+            "channel_layout": "rgb",
+            "matrix": [0.436080932617, 0.385070800781, 0.143081665039, 0.222503662109, 0.716873168945, 0.0606231689453, 0.0139312744141, 0.0971069335938, 0.714172363281]
+          },
+          {
+            "index": 2,
+            "kind": "pcs-d50-to-destination-matrix",
+            "label": "pcs-d50-xyz-to-destination-rgb",
+            "channel_layout": "rgb",
+            "matrix": [1.6473157155, -0.393545076, -0.235979935407, -0.682606310238, 1.64758619268, 0.0128112956263, 0.0296414280203, -0.0629060655297, 1.25313071406]
+          },
+          {
+            "index": 3,
+            "kind": "output-encoding",
+            "label": "destination-output-encoding",
+            "channel_layout": "rgb",
+            "transfer_encoding": "linear",
+            "transfer_function": "linear"
+          }
+        ]
+      },
+      "reference_report": {
+        "executor": "scalar-cpu",
+        "parallelism": "caller-owned",
+        "precision": "strict",
+        "conformance": "reference",
+        "transform_program_identity": "tpg-22q13FpLUAjoMBNA4",
+        "durable_rendering_eligible": true
+      },
+      "serialized_program": "coloragent-transform-program@0\ncoloragent-transform@1\nsource_profile=icc-3sJzRao8ySW6TFeth\ndestination_profile=rec2020@linear\ndestination_encoding=linear\ndestination_channels=rgb\ndestination_storage=f64\nrendering_intent=relative-colorimetric\nblack_point_compensation=false\nprogram_kind=matrix-shaper-rgb\nop0=input-transfer-curves:rgb:rTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;gTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;bTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000\nop1=source-to-pcs-d50-matrix:0.436080932617,0.385070800781,0.143081665039,0.222503662109,0.716873168945,0.060623168945,0.013931274414,0.097106933594,0.714172363281\nop2=pcs-d50-to-destination-matrix:1.647315715500,-0.393545076000,-0.235979935407,-0.682606310238,1.647586192678,0.012811295626,0.029641428020,-0.062906065530,1.253130714055\nop3=output-encoding:transfer=linear;function=linear;channels=rgb;storage=f64\n",
+      "reference_output": {
+        "status": "ok",
+        "values": [0, 0, 0, 0.000303536306773, 0.00030349011087, 0.000303431078496, 0.000607072613547, 0.00060698022174, 0.000606862156992, 0.00091060892032, 0.00091047033261, 0.000910293235488, 0.00121414522709, 0.00121396044348, 0.00121372431398, 0.00151768153387, 0.00151745055435, 0.00151715539248, 0.00303536306773, 0.0030349011087, 0.00303431078496, 0.0033475250266, 0.00334701555891, 0.00334636452526, 0.00367756793886, 0.00367700824116, 0.00367629302008, 0.00518288804145, 0.00518209924555, 0.00518109126667, 0.0144468788371, 0.0144446801327, 0.0144418704735, 1.00011861735, 0.999966406945, 0.99977190179]
+      }
+    },
+    {
+      "name": "srgb-icc-to-rec2020-linear-rgb-f64-odd-padded-grid",
+      "source_profile_identity": "icc-3sJzRao8ySW6TFeth",
+      "transform_program_identity": "tpg-22q13FpLUAjoMBNA4",
+      "source_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 5,
+        "height": 3,
+        "pixel_stride": 4,
+        "row_stride": 24,
+        "format": {
+          "bit_depth": 8,
+          "sample_storage": "u8",
+          "channel_layout": "rgb",
+          "planar": false
+        },
+        "bytes": [0, 0, 0, 221, 1, 1, 1, 221, 2, 2, 2, 221, 10, 10, 10, 221, 11, 11, 11, 221, 238, 238, 238, 238, 12, 12, 12, 221, 16, 16, 16, 221, 32, 32, 32, 221, 64, 64, 64, 221, 128, 128, 128, 221, 238, 238, 238, 238, 255, 255, 255, 221, 255, 0, 0, 221, 0, 255, 0, 221, 0, 0, 255, 221, 255, 0, 255, 221, 238, 238, 238, 238]
+      },
+      "destination_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 5,
+        "height": 3,
+        "pixel_stride": 24,
+        "row_stride": 120,
+        "format": {
+          "bit_depth": 64,
+          "sample_storage": "f64",
+          "channel_layout": "rgb",
+          "planar": false
+        }
+      },
+      "structured_program": {
+        "kind": "matrix-shaper-rgb",
+        "destination": {
+          "profile": "rec2020@linear",
+          "transfer_encoding": "linear",
+          "channel_layout": "rgb",
+          "sample_storage": "f64"
+        },
+        "operation_count": 4,
+        "operations": [
+          {
+            "index": 0,
+            "kind": "input-transfer-curves",
+            "label": "rgb-rTRC-gTRC-bTRC",
+            "channel_layout": "rgb",
+            "curves": [{"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}]
+          },
+          {
+            "index": 1,
+            "kind": "source-to-pcs-d50-matrix",
+            "label": "source-rgb-to-pcs-d50-xyz",
+            "channel_layout": "rgb",
+            "matrix": [0.436080932617, 0.385070800781, 0.143081665039, 0.222503662109, 0.716873168945, 0.0606231689453, 0.0139312744141, 0.0971069335938, 0.714172363281]
+          },
+          {
+            "index": 2,
+            "kind": "pcs-d50-to-destination-matrix",
+            "label": "pcs-d50-xyz-to-destination-rgb",
+            "channel_layout": "rgb",
+            "matrix": [1.6473157155, -0.393545076, -0.235979935407, -0.682606310238, 1.64758619268, 0.0128112956263, 0.0296414280203, -0.0629060655297, 1.25313071406]
+          },
+          {
+            "index": 3,
+            "kind": "output-encoding",
+            "label": "destination-output-encoding",
+            "channel_layout": "rgb",
+            "transfer_encoding": "linear",
+            "transfer_function": "linear"
+          }
+        ]
+      },
+      "reference_report": {
+        "executor": "scalar-cpu",
+        "parallelism": "caller-owned",
+        "precision": "strict",
+        "conformance": "reference",
+        "transform_program_identity": "tpg-22q13FpLUAjoMBNA4",
+        "durable_rendering_eligible": true
+      },
+      "serialized_program": "coloragent-transform-program@0\ncoloragent-transform@1\nsource_profile=icc-3sJzRao8ySW6TFeth\ndestination_profile=rec2020@linear\ndestination_encoding=linear\ndestination_channels=rgb\ndestination_storage=f64\nrendering_intent=relative-colorimetric\nblack_point_compensation=false\nprogram_kind=matrix-shaper-rgb\nop0=input-transfer-curves:rgb:rTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;gTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;bTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000\nop1=source-to-pcs-d50-matrix:0.436080932617,0.385070800781,0.143081665039,0.222503662109,0.716873168945,0.060623168945,0.013931274414,0.097106933594,0.714172363281\nop2=pcs-d50-to-destination-matrix:1.647315715500,-0.393545076000,-0.235979935407,-0.682606310238,1.647586192678,0.012811295626,0.029641428020,-0.062906065530,1.253130714055\nop3=output-encoding:transfer=linear;function=linear;channels=rgb;storage=f64\n",
+      "reference_output": {
+        "status": "ok",
+        "values": [0, 0, 0, 0.000303536306773, 0.00030349011087, 0.000303431078496, 0.000607072613547, 0.00060698022174, 0.000606862156992, 0.00303536306773, 0.0030349011087, 0.00303431078496, 0.0033475250266, 0.00334701555891, 0.00334636452526, 0.00367756793886, 0.00367700824116, 0.00367629302008, 0.00518288804145, 0.00518209924555, 0.00518109126667, 0.0144468788371, 0.0144446801327, 0.0144418704735, 0.0512780187077, 0.0512702145856, 0.0512602419295, 0.215890163328, 0.215857306497, 0.215815319727, 1.00011861735, 0.999966406945, 0.99977190179, 0.627510251679, 0.0691008428075, 0.0163869394801, 0.329295988035, 0.919502642187, 0.088006058916, 0.0433123776319, 0.0113629219497, 0.895378903394, 0.670822629311, 0.0804637647572, 0.911765842874]
+      }
+    },
+    {
+      "name": "srgb-icc-to-srgb-encoded-rgb-u8-row-stride",
+      "source_profile_identity": "icc-3sJzRao8ySW6TFeth",
+      "transform_program_identity": "tpg-4UEXNyqegPmY9i8Uc",
+      "source_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 2,
+        "height": 2,
+        "pixel_stride": 3,
+        "row_stride": 8,
+        "format": {
+          "bit_depth": 8,
+          "sample_storage": "u8",
+          "channel_layout": "rgb",
+          "planar": false
+        },
+        "bytes": [255, 0, 0, 0, 255, 0, 238, 238, 0, 0, 255, 255, 255, 255, 238, 238]
+      },
+      "destination_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 2,
+        "height": 2,
+        "pixel_stride": 3,
+        "row_stride": 6,
+        "format": {
+          "bit_depth": 8,
+          "sample_storage": "u8",
+          "channel_layout": "rgb",
+          "planar": false
+        }
+      },
+      "structured_program": {
+        "kind": "matrix-shaper-rgb",
+        "destination": {
+          "profile": "srgb",
+          "transfer_encoding": "profile-encoded",
+          "channel_layout": "rgb",
+          "sample_storage": "u8"
+        },
+        "operation_count": 4,
+        "operations": [
+          {
+            "index": 0,
+            "kind": "input-transfer-curves",
+            "label": "rgb-rTRC-gTRC-bTRC",
+            "channel_layout": "rgb",
+            "curves": [{"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}]
+          },
+          {
+            "index": 1,
+            "kind": "source-to-pcs-d50-matrix",
+            "label": "source-rgb-to-pcs-d50-xyz",
+            "channel_layout": "rgb",
+            "matrix": [0.436080932617, 0.385070800781, 0.143081665039, 0.222503662109, 0.716873168945, 0.0606231689453, 0.0139312744141, 0.0971069335938, 0.714172363281]
+          },
+          {
+            "index": 2,
+            "kind": "pcs-d50-to-destination-matrix",
+            "label": "pcs-d50-xyz-to-destination-rgb",
+            "channel_layout": "rgb",
+            "matrix": [3.13381542569, -1.61688354509, -0.490597148151, -0.978760849263, 1.91616235493, 0.0334357629137, 0.0719524092183, -0.229002703831, 1.40524591918]
+          },
+          {
+            "index": 3,
+            "kind": "output-encoding",
+            "label": "destination-output-encoding",
+            "channel_layout": "rgb",
+            "transfer_encoding": "profile-encoded",
+            "transfer_function": "srgb-iec61966-2-1"
+          }
+        ]
+      },
+      "reference_report": {
+        "executor": "scalar-cpu",
+        "parallelism": "caller-owned",
+        "precision": "strict",
+        "conformance": "reference",
+        "transform_program_identity": "tpg-4UEXNyqegPmY9i8Uc",
+        "durable_rendering_eligible": true
+      },
+      "serialized_program": "coloragent-transform-program@0\ncoloragent-transform@1\nsource_profile=icc-3sJzRao8ySW6TFeth\ndestination_profile=srgb\ndestination_encoding=profile-encoded\ndestination_channels=rgb\ndestination_storage=u8\nrendering_intent=relative-colorimetric\nblack_point_compensation=false\nprogram_kind=matrix-shaper-rgb\nop0=input-transfer-curves:rgb:rTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;gTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;bTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000\nop1=source-to-pcs-d50-matrix:0.436080932617,0.385070800781,0.143081665039,0.222503662109,0.716873168945,0.060623168945,0.013931274414,0.097106933594,0.714172363281\nop2=pcs-d50-to-destination-matrix:3.133815425689,-1.616883545089,-0.490597148151,-0.978760849263,1.916162354927,0.033435762914,0.071952409218,-0.229002703831,1.405245919175\nop3=output-encoding:transfer=profile-encoded;function=srgb-iec61966-2-1;channels=rgb;storage=u8\n",
+      "reference_output": {
+        "status": "ok",
+        "bytes": [255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 255]
+      }
+    },
+    {
+      "name": "srgb-icc-to-srgb-encoded-rgb-u8-near-black",
+      "source_profile_identity": "icc-3sJzRao8ySW6TFeth",
+      "transform_program_identity": "tpg-4UEXNyqegPmY9i8Uc",
+      "source_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 12,
+        "height": 1,
+        "pixel_stride": 3,
+        "row_stride": 36,
+        "format": {
+          "bit_depth": 8,
+          "sample_storage": "u8",
+          "channel_layout": "rgb",
+          "planar": false
+        },
+        "bytes": [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 10, 10, 10, 11, 11, 11, 12, 12, 12, 16, 16, 16, 32, 32, 32, 255, 255, 255]
+      },
+      "destination_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 12,
+        "height": 1,
+        "pixel_stride": 3,
+        "row_stride": 36,
+        "format": {
+          "bit_depth": 8,
+          "sample_storage": "u8",
+          "channel_layout": "rgb",
+          "planar": false
+        }
+      },
+      "structured_program": {
+        "kind": "matrix-shaper-rgb",
+        "destination": {
+          "profile": "srgb",
+          "transfer_encoding": "profile-encoded",
+          "channel_layout": "rgb",
+          "sample_storage": "u8"
+        },
+        "operation_count": 4,
+        "operations": [
+          {
+            "index": 0,
+            "kind": "input-transfer-curves",
+            "label": "rgb-rTRC-gTRC-bTRC",
+            "channel_layout": "rgb",
+            "curves": [{"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}]
+          },
+          {
+            "index": 1,
+            "kind": "source-to-pcs-d50-matrix",
+            "label": "source-rgb-to-pcs-d50-xyz",
+            "channel_layout": "rgb",
+            "matrix": [0.436080932617, 0.385070800781, 0.143081665039, 0.222503662109, 0.716873168945, 0.0606231689453, 0.0139312744141, 0.0971069335938, 0.714172363281]
+          },
+          {
+            "index": 2,
+            "kind": "pcs-d50-to-destination-matrix",
+            "label": "pcs-d50-xyz-to-destination-rgb",
+            "channel_layout": "rgb",
+            "matrix": [3.13381542569, -1.61688354509, -0.490597148151, -0.978760849263, 1.91616235493, 0.0334357629137, 0.0719524092183, -0.229002703831, 1.40524591918]
+          },
+          {
+            "index": 3,
+            "kind": "output-encoding",
+            "label": "destination-output-encoding",
+            "channel_layout": "rgb",
+            "transfer_encoding": "profile-encoded",
+            "transfer_function": "srgb-iec61966-2-1"
+          }
+        ]
+      },
+      "reference_report": {
+        "executor": "scalar-cpu",
+        "parallelism": "caller-owned",
+        "precision": "strict",
+        "conformance": "reference",
+        "transform_program_identity": "tpg-4UEXNyqegPmY9i8Uc",
+        "durable_rendering_eligible": true
+      },
+      "serialized_program": "coloragent-transform-program@0\ncoloragent-transform@1\nsource_profile=icc-3sJzRao8ySW6TFeth\ndestination_profile=srgb\ndestination_encoding=profile-encoded\ndestination_channels=rgb\ndestination_storage=u8\nrendering_intent=relative-colorimetric\nblack_point_compensation=false\nprogram_kind=matrix-shaper-rgb\nop0=input-transfer-curves:rgb:rTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;gTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;bTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000\nop1=source-to-pcs-d50-matrix:0.436080932617,0.385070800781,0.143081665039,0.222503662109,0.716873168945,0.060623168945,0.013931274414,0.097106933594,0.714172363281\nop2=pcs-d50-to-destination-matrix:3.133815425689,-1.616883545089,-0.490597148151,-0.978760849263,1.916162354927,0.033435762914,0.071952409218,-0.229002703831,1.405245919175\nop3=output-encoding:transfer=profile-encoded;function=srgb-iec61966-2-1;channels=rgb;storage=u8\n",
+      "reference_output": {
+        "status": "ok",
+        "bytes": [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 10, 10, 10, 11, 11, 11, 12, 12, 12, 16, 16, 16, 32, 32, 32, 255, 255, 255]
+      }
+    },
+    {
+      "name": "srgb-icc-to-srgb-encoded-rgb-u8-odd-padded-grid",
+      "source_profile_identity": "icc-3sJzRao8ySW6TFeth",
+      "transform_program_identity": "tpg-4UEXNyqegPmY9i8Uc",
+      "source_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 5,
+        "height": 3,
+        "pixel_stride": 4,
+        "row_stride": 24,
+        "format": {
+          "bit_depth": 8,
+          "sample_storage": "u8",
+          "channel_layout": "rgb",
+          "planar": false
+        },
+        "bytes": [0, 0, 0, 221, 1, 1, 1, 221, 2, 2, 2, 221, 10, 10, 10, 221, 11, 11, 11, 221, 238, 238, 238, 238, 12, 12, 12, 221, 16, 16, 16, 221, 32, 32, 32, 221, 64, 64, 64, 221, 128, 128, 128, 221, 238, 238, 238, 238, 255, 255, 255, 221, 255, 0, 0, 221, 0, 255, 0, 221, 0, 0, 255, 221, 255, 0, 255, 221, 238, 238, 238, 238]
+      },
+      "destination_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 5,
+        "height": 3,
+        "pixel_stride": 3,
+        "row_stride": 15,
+        "format": {
+          "bit_depth": 8,
+          "sample_storage": "u8",
+          "channel_layout": "rgb",
+          "planar": false
+        }
+      },
+      "structured_program": {
+        "kind": "matrix-shaper-rgb",
+        "destination": {
+          "profile": "srgb",
+          "transfer_encoding": "profile-encoded",
+          "channel_layout": "rgb",
+          "sample_storage": "u8"
+        },
+        "operation_count": 4,
+        "operations": [
+          {
+            "index": 0,
+            "kind": "input-transfer-curves",
+            "label": "rgb-rTRC-gTRC-bTRC",
+            "channel_layout": "rgb",
+            "curves": [{"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}]
+          },
+          {
+            "index": 1,
+            "kind": "source-to-pcs-d50-matrix",
+            "label": "source-rgb-to-pcs-d50-xyz",
+            "channel_layout": "rgb",
+            "matrix": [0.436080932617, 0.385070800781, 0.143081665039, 0.222503662109, 0.716873168945, 0.0606231689453, 0.0139312744141, 0.0971069335938, 0.714172363281]
+          },
+          {
+            "index": 2,
+            "kind": "pcs-d50-to-destination-matrix",
+            "label": "pcs-d50-xyz-to-destination-rgb",
+            "channel_layout": "rgb",
+            "matrix": [3.13381542569, -1.61688354509, -0.490597148151, -0.978760849263, 1.91616235493, 0.0334357629137, 0.0719524092183, -0.229002703831, 1.40524591918]
+          },
+          {
+            "index": 3,
+            "kind": "output-encoding",
+            "label": "destination-output-encoding",
+            "channel_layout": "rgb",
+            "transfer_encoding": "profile-encoded",
+            "transfer_function": "srgb-iec61966-2-1"
+          }
+        ]
+      },
+      "reference_report": {
+        "executor": "scalar-cpu",
+        "parallelism": "caller-owned",
+        "precision": "strict",
+        "conformance": "reference",
+        "transform_program_identity": "tpg-4UEXNyqegPmY9i8Uc",
+        "durable_rendering_eligible": true
+      },
+      "serialized_program": "coloragent-transform-program@0\ncoloragent-transform@1\nsource_profile=icc-3sJzRao8ySW6TFeth\ndestination_profile=srgb\ndestination_encoding=profile-encoded\ndestination_channels=rgb\ndestination_storage=u8\nrendering_intent=relative-colorimetric\nblack_point_compensation=false\nprogram_kind=matrix-shaper-rgb\nop0=input-transfer-curves:rgb:rTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;gTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;bTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000\nop1=source-to-pcs-d50-matrix:0.436080932617,0.385070800781,0.143081665039,0.222503662109,0.716873168945,0.060623168945,0.013931274414,0.097106933594,0.714172363281\nop2=pcs-d50-to-destination-matrix:3.133815425689,-1.616883545089,-0.490597148151,-0.978760849263,1.916162354927,0.033435762914,0.071952409218,-0.229002703831,1.405245919175\nop3=output-encoding:transfer=profile-encoded;function=srgb-iec61966-2-1;channels=rgb;storage=u8\n",
+      "reference_output": {
+        "status": "ok",
+        "bytes": [0, 0, 0, 1, 1, 1, 2, 2, 2, 10, 10, 10, 11, 11, 11, 12, 12, 12, 16, 16, 16, 32, 32, 32, 64, 64, 64, 128, 128, 128, 255, 255, 255, 255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 0, 255]
+      }
+    },
+    {
+      "name": "srgb-icc-to-rec2020-linear-rgb-f64-clipped-endpoint-grid",
+      "source_profile_identity": "icc-3sJzRao8ySW6TFeth",
+      "transform_program_identity": "tpg-22q13FpLUAjoMBNA4",
+      "source_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 6,
+        "height": 2,
+        "pixel_stride": 5,
+        "row_stride": 32,
+        "format": {
+          "bit_depth": 8,
+          "sample_storage": "u8",
+          "channel_layout": "rgb",
+          "planar": false
+        },
+        "bytes": [0, 0, 0, 204, 204, 255, 255, 255, 204, 204, 255, 0, 0, 204, 204, 0, 255, 0, 204, 204, 0, 0, 255, 204, 204, 255, 255, 0, 204, 204, 204, 204, 0, 255, 255, 204, 204, 255, 0, 255, 204, 204, 1, 254, 2, 204, 204, 254, 1, 253, 204, 204, 2, 2, 252, 204, 204, 253, 253, 3, 204, 204, 204, 204]
+      },
+      "destination_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 6,
+        "height": 2,
+        "pixel_stride": 24,
+        "row_stride": 144,
+        "format": {
+          "bit_depth": 64,
+          "sample_storage": "f64",
+          "channel_layout": "rgb",
+          "planar": false
+        }
+      },
+      "structured_program": {
+        "kind": "matrix-shaper-rgb",
+        "destination": {
+          "profile": "rec2020@linear",
+          "transfer_encoding": "linear",
+          "channel_layout": "rgb",
+          "sample_storage": "f64"
+        },
+        "operation_count": 4,
+        "operations": [
+          {
+            "index": 0,
+            "kind": "input-transfer-curves",
+            "label": "rgb-rTRC-gTRC-bTRC",
+            "channel_layout": "rgb",
+            "curves": [{"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}]
+          },
+          {
+            "index": 1,
+            "kind": "source-to-pcs-d50-matrix",
+            "label": "source-rgb-to-pcs-d50-xyz",
+            "channel_layout": "rgb",
+            "matrix": [0.436080932617, 0.385070800781, 0.143081665039, 0.222503662109, 0.716873168945, 0.0606231689453, 0.0139312744141, 0.0971069335938, 0.714172363281]
+          },
+          {
+            "index": 2,
+            "kind": "pcs-d50-to-destination-matrix",
+            "label": "pcs-d50-xyz-to-destination-rgb",
+            "channel_layout": "rgb",
+            "matrix": [1.6473157155, -0.393545076, -0.235979935407, -0.682606310238, 1.64758619268, 0.0128112956263, 0.0296414280203, -0.0629060655297, 1.25313071406]
+          },
+          {
+            "index": 3,
+            "kind": "output-encoding",
+            "label": "destination-output-encoding",
+            "channel_layout": "rgb",
+            "transfer_encoding": "linear",
+            "transfer_function": "linear"
+          }
+        ]
+      },
+      "reference_report": {
+        "executor": "scalar-cpu",
+        "parallelism": "caller-owned",
+        "precision": "strict",
+        "conformance": "reference",
+        "transform_program_identity": "tpg-22q13FpLUAjoMBNA4",
+        "durable_rendering_eligible": true
+      },
+      "serialized_program": "coloragent-transform-program@0\ncoloragent-transform@1\nsource_profile=icc-3sJzRao8ySW6TFeth\ndestination_profile=rec2020@linear\ndestination_encoding=linear\ndestination_channels=rgb\ndestination_storage=f64\nrendering_intent=relative-colorimetric\nblack_point_compensation=false\nprogram_kind=matrix-shaper-rgb\nop0=input-transfer-curves:rgb:rTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;gTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;bTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000\nop1=source-to-pcs-d50-matrix:0.436080932617,0.385070800781,0.143081665039,0.222503662109,0.716873168945,0.060623168945,0.013931274414,0.097106933594,0.714172363281\nop2=pcs-d50-to-destination-matrix:1.647315715500,-0.393545076000,-0.235979935407,-0.682606310238,1.647586192678,0.012811295626,0.029641428020,-0.062906065530,1.253130714055\nop3=output-encoding:transfer=linear;function=linear;channels=rgb;storage=f64\n",
+      "reference_output": {
+        "status": "ok",
+        "values": [0, 0, 0, 1.00011861735, 0.999966406945, 0.99977190179, 0.627510251679, 0.0691008428075, 0.0163869394801, 0.329295988035, 0.919502642187, 0.088006058916, 0.0433123776319, 0.0113629219497, 0.895378903394, 0.956806239714, 0.988603484995, 0.104392998396, 0.372608365667, 0.930865564137, 0.98338496231, 0.670822629311, 0.0804637647572, 0.911765842874, 0.326582712214, 0.91134894377, 0.0877714659395, 0.664570334645, 0.0799263036066, 0.895754411761, 0.0427430228038, 0.0116612686138, 0.871665966681, 0.939863051576, 0.971066828564, 0.103355340907]
+      }
+    },
+    {
+      "name": "srgb-icc-to-srgb-encoded-rgb-u8-clipped-endpoint-grid",
+      "source_profile_identity": "icc-3sJzRao8ySW6TFeth",
+      "transform_program_identity": "tpg-4UEXNyqegPmY9i8Uc",
+      "source_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 6,
+        "height": 2,
+        "pixel_stride": 5,
+        "row_stride": 32,
+        "format": {
+          "bit_depth": 8,
+          "sample_storage": "u8",
+          "channel_layout": "rgb",
+          "planar": false
+        },
+        "bytes": [0, 0, 0, 204, 204, 255, 255, 255, 204, 204, 255, 0, 0, 204, 204, 0, 255, 0, 204, 204, 0, 0, 255, 204, 204, 255, 255, 0, 204, 204, 204, 204, 0, 255, 255, 204, 204, 255, 0, 255, 204, 204, 1, 254, 2, 204, 204, 254, 1, 253, 204, 204, 2, 2, 252, 204, 204, 253, 253, 3, 204, 204, 204, 204]
+      },
+      "destination_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 6,
+        "height": 2,
+        "pixel_stride": 3,
+        "row_stride": 18,
+        "format": {
+          "bit_depth": 8,
+          "sample_storage": "u8",
+          "channel_layout": "rgb",
+          "planar": false
+        }
+      },
+      "structured_program": {
+        "kind": "matrix-shaper-rgb",
+        "destination": {
+          "profile": "srgb",
+          "transfer_encoding": "profile-encoded",
+          "channel_layout": "rgb",
+          "sample_storage": "u8"
+        },
+        "operation_count": 4,
+        "operations": [
+          {
+            "index": 0,
+            "kind": "input-transfer-curves",
+            "label": "rgb-rTRC-gTRC-bTRC",
+            "channel_layout": "rgb",
+            "curves": [{"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}]
+          },
+          {
+            "index": 1,
+            "kind": "source-to-pcs-d50-matrix",
+            "label": "source-rgb-to-pcs-d50-xyz",
+            "channel_layout": "rgb",
+            "matrix": [0.436080932617, 0.385070800781, 0.143081665039, 0.222503662109, 0.716873168945, 0.0606231689453, 0.0139312744141, 0.0971069335938, 0.714172363281]
+          },
+          {
+            "index": 2,
+            "kind": "pcs-d50-to-destination-matrix",
+            "label": "pcs-d50-xyz-to-destination-rgb",
+            "channel_layout": "rgb",
+            "matrix": [3.13381542569, -1.61688354509, -0.490597148151, -0.978760849263, 1.91616235493, 0.0334357629137, 0.0719524092183, -0.229002703831, 1.40524591918]
+          },
+          {
+            "index": 3,
+            "kind": "output-encoding",
+            "label": "destination-output-encoding",
+            "channel_layout": "rgb",
+            "transfer_encoding": "profile-encoded",
+            "transfer_function": "srgb-iec61966-2-1"
+          }
+        ]
+      },
+      "reference_report": {
+        "executor": "scalar-cpu",
+        "parallelism": "caller-owned",
+        "precision": "strict",
+        "conformance": "reference",
+        "transform_program_identity": "tpg-4UEXNyqegPmY9i8Uc",
+        "durable_rendering_eligible": true
+      },
+      "serialized_program": "coloragent-transform-program@0\ncoloragent-transform@1\nsource_profile=icc-3sJzRao8ySW6TFeth\ndestination_profile=srgb\ndestination_encoding=profile-encoded\ndestination_channels=rgb\ndestination_storage=u8\nrendering_intent=relative-colorimetric\nblack_point_compensation=false\nprogram_kind=matrix-shaper-rgb\nop0=input-transfer-curves:rgb:rTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;gTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;bTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000\nop1=source-to-pcs-d50-matrix:0.436080932617,0.385070800781,0.143081665039,0.222503662109,0.716873168945,0.060623168945,0.013931274414,0.097106933594,0.714172363281\nop2=pcs-d50-to-destination-matrix:3.133815425689,-1.616883545089,-0.490597148151,-0.978760849263,1.916162354927,0.033435762914,0.071952409218,-0.229002703831,1.405245919175\nop3=output-encoding:transfer=profile-encoded;function=srgb-iec61966-2-1;channels=rgb;storage=u8\n",
+      "reference_output": {
+        "status": "ok",
+        "bytes": [0, 0, 0, 255, 255, 255, 255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 0, 0, 255, 255, 255, 0, 255, 1, 254, 2, 254, 1, 253, 2, 2, 252, 253, 253, 3]
+      }
+    },
+    {
+      "name": "srgb-icc-to-rec2020-linear-rgb-f64-odd-checker-grid",
+      "source_profile_identity": "icc-3sJzRao8ySW6TFeth",
+      "transform_program_identity": "tpg-22q13FpLUAjoMBNA4",
+      "source_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 4,
+        "height": 3,
+        "pixel_stride": 4,
+        "row_stride": 20,
+        "format": {
+          "bit_depth": 8,
+          "sample_storage": "u8",
+          "channel_layout": "rgb",
+          "planar": false
+        },
+        "bytes": [0, 0, 0, 187, 255, 255, 255, 187, 32, 16, 8, 187, 224, 240, 248, 187, 187, 187, 187, 187, 255, 0, 0, 187, 0, 255, 0, 187, 0, 0, 255, 187, 255, 128, 0, 187, 187, 187, 187, 187, 0, 255, 255, 187, 255, 0, 255, 187, 255, 255, 0, 187, 127, 127, 127, 187, 187, 187, 187, 187]
+      },
+      "destination_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 4,
+        "height": 3,
+        "pixel_stride": 24,
+        "row_stride": 96,
+        "format": {
+          "bit_depth": 64,
+          "sample_storage": "f64",
+          "channel_layout": "rgb",
+          "planar": false
+        }
+      },
+      "structured_program": {
+        "kind": "matrix-shaper-rgb",
+        "destination": {
+          "profile": "rec2020@linear",
+          "transfer_encoding": "linear",
+          "channel_layout": "rgb",
+          "sample_storage": "f64"
+        },
+        "operation_count": 4,
+        "operations": [
+          {
+            "index": 0,
+            "kind": "input-transfer-curves",
+            "label": "rgb-rTRC-gTRC-bTRC",
+            "channel_layout": "rgb",
+            "curves": [{"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}]
+          },
+          {
+            "index": 1,
+            "kind": "source-to-pcs-d50-matrix",
+            "label": "source-rgb-to-pcs-d50-xyz",
+            "channel_layout": "rgb",
+            "matrix": [0.436080932617, 0.385070800781, 0.143081665039, 0.222503662109, 0.716873168945, 0.0606231689453, 0.0139312744141, 0.0971069335938, 0.714172363281]
+          },
+          {
+            "index": 2,
+            "kind": "pcs-d50-to-destination-matrix",
+            "label": "pcs-d50-xyz-to-destination-rgb",
+            "channel_layout": "rgb",
+            "matrix": [1.6473157155, -0.393545076, -0.235979935407, -0.682606310238, 1.64758619268, 0.0128112956263, 0.0296414280203, -0.0629060655297, 1.25313071406]
+          },
+          {
+            "index": 3,
+            "kind": "output-encoding",
+            "label": "destination-output-encoding",
+            "channel_layout": "rgb",
+            "transfer_encoding": "linear",
+            "transfer_function": "linear"
+          }
+        ]
+      },
+      "reference_report": {
+        "executor": "scalar-cpu",
+        "parallelism": "caller-owned",
+        "precision": "strict",
+        "conformance": "reference",
+        "transform_program_identity": "tpg-22q13FpLUAjoMBNA4",
+        "durable_rendering_eligible": true
+      },
+      "serialized_program": "coloragent-transform-program@0\ncoloragent-transform@1\nsource_profile=icc-3sJzRao8ySW6TFeth\ndestination_profile=rec2020@linear\ndestination_encoding=linear\ndestination_channels=rgb\ndestination_storage=f64\nrendering_intent=relative-colorimetric\nblack_point_compensation=false\nprogram_kind=matrix-shaper-rgb\nop0=input-transfer-curves:rgb:rTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;gTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;bTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000\nop1=source-to-pcs-d50-matrix:0.436080932617,0.385070800781,0.143081665039,0.222503662109,0.716873168945,0.060623168945,0.013931274414,0.097106933594,0.714172363281\nop2=pcs-d50-to-destination-matrix:1.647315715500,-0.393545076000,-0.235979935407,-0.682606310238,1.647586192678,0.012811295626,0.029641428020,-0.062906065530,1.253130714055\nop3=output-encoding:transfer=linear;function=linear;channels=rgb;storage=f64\n",
+      "reference_output": {
+        "status": "ok",
+        "values": [0, 0, 0, 1.00011861735, 0.999966406945, 0.99977190179, 0.0108761537462, 0.00579087632838, 0.00286676567537, 0.795344962364, 0.863399865828, 0.929380525195, 0.627510251679, 0.0691008428075, 0.0163869394801, 0.329295988035, 0.919502642187, 0.088006058916, 0.0433123776319, 0.0113629219497, 0.895378903394, 0.698593584602, 0.267588874286, 0.0353843284935, 0.372608365667, 0.930865564137, 0.98338496231, 0.670822629311, 0.0804637647572, 0.911765842874, 0.956806239714, 0.988603484995, 0.104392998396, 0.212259978493, 0.212227674149, 0.212186393385]
+      }
+    },
+    {
+      "name": "srgb-icc-to-srgb-encoded-rgb-u8-odd-checker-grid",
+      "source_profile_identity": "icc-3sJzRao8ySW6TFeth",
+      "transform_program_identity": "tpg-4UEXNyqegPmY9i8Uc",
+      "source_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 4,
+        "height": 3,
+        "pixel_stride": 4,
+        "row_stride": 20,
+        "format": {
+          "bit_depth": 8,
+          "sample_storage": "u8",
+          "channel_layout": "rgb",
+          "planar": false
+        },
+        "bytes": [0, 0, 0, 187, 255, 255, 255, 187, 32, 16, 8, 187, 224, 240, 248, 187, 187, 187, 187, 187, 255, 0, 0, 187, 0, 255, 0, 187, 0, 0, 255, 187, 255, 128, 0, 187, 187, 187, 187, 187, 0, 255, 255, 187, 255, 0, 255, 187, 255, 255, 0, 187, 127, 127, 127, 187, 187, 187, 187, 187]
+      },
+      "destination_buffer": {
+        "resource_kind": "cpu-pointer",
+        "width": 4,
+        "height": 3,
+        "pixel_stride": 3,
+        "row_stride": 12,
+        "format": {
+          "bit_depth": 8,
+          "sample_storage": "u8",
+          "channel_layout": "rgb",
+          "planar": false
+        }
+      },
+      "structured_program": {
+        "kind": "matrix-shaper-rgb",
+        "destination": {
+          "profile": "srgb",
+          "transfer_encoding": "profile-encoded",
+          "channel_layout": "rgb",
+          "sample_storage": "u8"
+        },
+        "operation_count": 4,
+        "operations": [
+          {
+            "index": 0,
+            "kind": "input-transfer-curves",
+            "label": "rgb-rTRC-gTRC-bTRC",
+            "channel_layout": "rgb",
+            "curves": [{"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}, {"kind": "parametric", "gamma": 1, "function_type": 4, "parameter_count": 7, "parameters": [2.39999389648, 0.947860717773, 0.0521392822266, 0.077392578125, 0.0404510498047, 0, 0], "table_entry_count": 0}]
+          },
+          {
+            "index": 1,
+            "kind": "source-to-pcs-d50-matrix",
+            "label": "source-rgb-to-pcs-d50-xyz",
+            "channel_layout": "rgb",
+            "matrix": [0.436080932617, 0.385070800781, 0.143081665039, 0.222503662109, 0.716873168945, 0.0606231689453, 0.0139312744141, 0.0971069335938, 0.714172363281]
+          },
+          {
+            "index": 2,
+            "kind": "pcs-d50-to-destination-matrix",
+            "label": "pcs-d50-xyz-to-destination-rgb",
+            "channel_layout": "rgb",
+            "matrix": [3.13381542569, -1.61688354509, -0.490597148151, -0.978760849263, 1.91616235493, 0.0334357629137, 0.0719524092183, -0.229002703831, 1.40524591918]
+          },
+          {
+            "index": 3,
+            "kind": "output-encoding",
+            "label": "destination-output-encoding",
+            "channel_layout": "rgb",
+            "transfer_encoding": "profile-encoded",
+            "transfer_function": "srgb-iec61966-2-1"
+          }
+        ]
+      },
+      "reference_report": {
+        "executor": "scalar-cpu",
+        "parallelism": "caller-owned",
+        "precision": "strict",
+        "conformance": "reference",
+        "transform_program_identity": "tpg-4UEXNyqegPmY9i8Uc",
+        "durable_rendering_eligible": true
+      },
+      "serialized_program": "coloragent-transform-program@0\ncoloragent-transform@1\nsource_profile=icc-3sJzRao8ySW6TFeth\ndestination_profile=srgb\ndestination_encoding=profile-encoded\ndestination_channels=rgb\ndestination_storage=u8\nrendering_intent=relative-colorimetric\nblack_point_compensation=false\nprogram_kind=matrix-shaper-rgb\nop0=input-transfer-curves:rgb:rTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;gTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000;bTRC=parametric:type=4;params=2.399993896,0.947860718,0.052139282,0.077392578,0.040451050,0.000000000,0.000000000\nop1=source-to-pcs-d50-matrix:0.436080932617,0.385070800781,0.143081665039,0.222503662109,0.716873168945,0.060623168945,0.013931274414,0.097106933594,0.714172363281\nop2=pcs-d50-to-destination-matrix:3.133815425689,-1.616883545089,-0.490597148151,-0.978760849263,1.916162354927,0.033435762914,0.071952409218,-0.229002703831,1.405245919175\nop3=output-encoding:transfer=profile-encoded;function=srgb-iec61966-2-1;channels=rgb;storage=u8\n",
+      "reference_output": {
+        "status": "ok",
+        "bytes": [0, 0, 0, 255, 255, 255, 32, 16, 8, 224, 240, 248, 255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 128, 0, 0, 255, 255, 255, 0, 255, 255, 255, 0, 127, 127, 127]
+      }
+    }
+  ]
+}

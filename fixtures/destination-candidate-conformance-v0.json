@@ -1,0 +1,58 @@
+{
+  "schema": "coloragent-destination-candidate-conformance@0",
+  "purpose": "ColorAgent-owned oracle for comparing valid terminal realization candidates without selecting PRISM execution policy.",
+  "boundaries": {
+    "source_color_space_identity": "ccz-5aGdSijhsrLjPz7AB",
+    "source_profile_material_identity": "icc-3sJzRao8ySW6TFeth",
+    "source_provenance": "test.source",
+    "execution_color_space_identity": "ccz-jBrPzoCC73hXYTtQ",
+    "execution_profile_material_identity": "icc-5BaCJwZkHdBj1aZbP",
+    "layer_content_color_space_identity": "ccz-5aGdSijhsrLjPz7AB",
+    "layer_content_profile_material_identity": "icc-3sJzRao8ySW6TFeth",
+    "layer_content_provenance": "test.layer.content",
+    "physical_display_color_space_identity": "ccz-2UqoAWdo7xZzp6NdU",
+    "physical_display_profile_material_identity": "icc-28CWqBtcFbueTKhQG",
+    "physical_display_provenance": "test.colorsync.display"
+  },
+  "plan": {
+    "plan_identity": "cxp-5cvKGnY74C8SPMjHZ",
+    "output_representation": "rgba8unorm",
+    "channel_layout": "rgba",
+    "sample_storage": "u8",
+    "transfer_encoding": "profile-encoded",
+    "rendering_intent": "relative-colorimetric",
+    "black_point_compensation": false
+  },
+  "candidates": {
+    "fused_candidate_identity": "cxc-hhZ4rN6Jv7WRsEfJ",
+    "backend_managed_candidate_identity": "cxc-5XDJ7gRNrRT4JDC2T",
+    "fused_terminal_transform_program_identity": "tpg-4VJyWb1gFKpgvRao3",
+    "fused_terminal_callable_artifact_identity": "cfa-4Li8br3xNSsDsGWfF",
+    "backend_managed_terminal_transform_program_identity": null,
+    "constraint": "no-implicit-domain-substitution"
+  },
+  "oracle": {
+    "executor": "ColorAgent TransformProgram scalar CPU",
+    "executed_candidate": "fused_candidate_identity",
+    "unexecuted_candidate": "backend_managed_candidate_identity",
+    "backend_managed_equivalence_owner": "PRISM/Darwin conformance client",
+    "samples": [
+      "black",
+      "white",
+      "red",
+      "green",
+      "blue",
+      "gray-128",
+      "mixed-51-128-204"
+    ],
+    "input_rgba8": [0, 0, 0, 255, 255, 255, 255, 255, 255, 0, 0, 255, 0, 255, 0, 255, 0, 0, 255, 255, 128, 128, 128, 255, 51, 128, 204, 255],
+    "expected_layer_content_rgba8": [0, 0, 0, 255, 255, 255, 255, 255, 255, 0, 0, 255, 0, 255, 0, 255, 0, 0, 255, 255, 188, 188, 188, 255, 0, 194, 236, 255],
+    "tolerance_lsb": 1
+  },
+  "physical_display_identity_invariant": {
+    "changed_physical_display_plan_identity": "cxp-4F6jebudMASXnFLUx",
+    "changed_physical_display_fused_candidate_identity": "cxc-3XSdRvXjakzfrG7hz",
+    "changed_physical_display_terminal_transform_program_identity": "tpg-4VJyWb1gFKpgvRao3",
+    "meaning": "normal presentation includes physical-display context in plan and candidate identity, but the terminal transform still targets the unchanged explicit layer-content contract."
+  }
+}

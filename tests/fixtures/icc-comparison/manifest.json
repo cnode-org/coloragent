@@ -1,0 +1,35 @@
+{
+  "schema": "opencolorlab.coloragent.icc-comparison-fixtures.v1",
+  "cases": [
+    {
+      "case_id": "pictx-lab-fx088-srgb-icc-display-fail",
+      "source_fixture": "fx088-gamut-srgb",
+      "source_profile": "srgb",
+      "processor": "pictx@v1:Exposure(ev=0):Brightness...",
+      "backend": "sampled-rgb-d50-v1",
+      "status": "metadata-only",
+      "observed": {
+        "pcs": "pass",
+        "cpu_icc_display": "fail",
+        "metal_icc_display": "fail",
+        "max_error": 0.027634
+      },
+      "notes": "Observed in PICTx lab during initial OCL ingest smoke; payload references still needed."
+    },
+    {
+      "case_id": "pictx-lab-fx197-srgb-icc-display-fail",
+      "source_fixture": "fx197-gamut-srgb",
+      "source_profile": "srgb",
+      "processor": "pictx@v1:Exposure(ev=0):Brightness...",
+      "backend": "sampled-rgb-d50-v1",
+      "status": "metadata-only",
+      "observed": {
+        "pcs": "pass",
+        "cpu_icc_display": "pass",
+        "metal_icc_display": "fail",
+        "max_error": 0.340671
+      },
+      "notes": "Observed as intermittent/regression-like PICTx lab comparison failure; payload references still needed."
+    }
+  ]
+}
