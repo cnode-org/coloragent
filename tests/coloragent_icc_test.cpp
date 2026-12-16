@@ -253,11 +253,10 @@ std::string readTextFile(const std::filesystem::path& path) {
 }
 
 void colorProgramBoundaryExcludesAuthoredToolVocabulary() {
-  const std::filesystem::path repoRoot =
-    std::filesystem::path(__FILE__).parent_path().parent_path().parent_path().parent_path();
+  const std::filesystem::path repoRoot = std::filesystem::path(OCL_COLORAGENT_SOURCE_ROOT);
   const std::vector<std::filesystem::path> publicSurfaces{
-    repoRoot / "cpp/coloragent/include/ocl/coloragent/coloragent.hpp",
-    repoRoot / "cpp/coloragent/src/color_program.cpp"
+    repoRoot / "include/ocl/coloragent/coloragent.hpp",
+    repoRoot / "src/color_program.cpp"
   };
   const std::vector<std::string> forbidden{
     std::string("pic") + "tx",
