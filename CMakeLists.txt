@@ -65,6 +65,7 @@ if(OCL_COLORAGENT_BUILD_TESTS)
   target_compile_definitions(ocl_coloragent_test
     PRIVATE
       OCL_COLORAGENT_PROFILE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/profiles"
+      OCL_COLORAGENT_SOURCE_ROOT="${CMAKE_CURRENT_SOURCE_DIR}"
   )
   set(OCL_COLORAGENT_TEST_CASES
     colorProgramBoundaryExcludesAuthoredToolVocabulary validatesConformantBytes repairsTrailingBytes
