@@ -282,7 +282,8 @@ CallableFixture makeCallableFixture(ocl::coloragent::SourceProfile sourceProfile
   CallableFixture fixture(
     ocl::coloragent::compileColorTransform(rgbU8Format(), sourceProfile, options)
   );
-  expect(fixture.plan.transformProgram != nullptr, "callable fixture should compile a TransformProgram");
+  expect(fixture.plan.transformProgram != nullptr,
+    "callable fixture should compile a TransformProgram: " + fixture.plan.reason);
   ocl::coloragent::ColorProgram lowered;
   expect(ocl::coloragent::lowerTransformProgramToColorProgram(*fixture.plan.transformProgram, lowered).ok(),
     "callable fixture should lower to ColorProgram");
