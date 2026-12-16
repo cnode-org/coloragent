@@ -278,7 +278,7 @@ CallableFixture makeCallableFixture(ocl::coloragent::SourceProfile sourceProfile
   std::vector<std::uint8_t> sourceProfileMaterial;
   if (sourceProfile.iccProfile.empty() &&
       sourceProfile.token == ocl::coloragent::kSrgbProfile) {
-    sourceProfileMaterial = ocl::coloragent::srgbProfileIcc();
+    sourceProfileMaterial = readFile(std::string(OCL_COLORAGENT_PROFILE_DIR) + "/srgb.icc");
     sourceProfile.iccProfile = sourceProfileMaterial;
     sourceProfile.token.clear();
   }
